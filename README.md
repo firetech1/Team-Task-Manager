@@ -102,7 +102,4 @@ Users:
 3. Railway will use the included `Dockerfile`.
 4. The app reads Railway's `PORT` environment variable automatically.
 
-## Resume Alignment
 
-This project is built as a Java full-stack application with REST APIs, validations, role-based access control, database persistence, and a responsive frontend. It is tailored for Suraj Gupta's Java developer profile and includes a practical project-management workflow suitable for the assignment submission.
->>>>>>> Initial commit
