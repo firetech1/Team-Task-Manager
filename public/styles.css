@@ -1,0 +1,456 @@
+:root {
+  color-scheme: light;
+  --ink: #18212f;
+  --muted: #6b7280;
+  --line: #d8dee8;
+  --panel: #ffffff;
+  --soft: #f4f7fb;
+  --blue: #2563eb;
+  --green: #12805c;
+  --amber: #b45309;
+  --red: #dc2626;
+  --shadow: 0 18px 45px rgba(24, 33, 47, 0.10);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #eef3f8;
+  color: var(--ink);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--blue);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(0.96);
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+  color: var(--ink);
+  padding: 0 12px;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+}
+
+.sidebar {
+  background: #132033;
+  color: white;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  background: #37a169;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+}
+
+.brand h1,
+.brand p,
+.topbar h2,
+.topbar p {
+  margin: 0;
+}
+
+.brand h1 {
+  font-size: 18px;
+}
+
+.brand p {
+  color: #aab5c4;
+  font-size: 13px;
+}
+
+.profile-card {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.profile-card strong {
+  display: block;
+}
+
+.profile-card span,
+.muted {
+  color: var(--muted);
+}
+
+.profile-card span {
+  color: #aab5c4;
+  font-size: 13px;
+}
+
+.nav {
+  display: grid;
+  gap: 8px;
+}
+
+.nav-button,
+.ghost-button {
+  text-align: left;
+  background: transparent;
+  color: #dbe6f3;
+  border: 1px solid transparent;
+  padding: 0 12px;
+}
+
+.nav-button.active {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.ghost-button {
+  margin-top: auto;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.content {
+  padding: 28px;
+}
+
+.auth-grid {
+  min-height: calc(100vh - 56px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 24px;
+}
+
+.auth-panel,
+.split > section,
+.kanban > section,
+.metrics article,
+.project-card,
+.task-card,
+.team-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.auth-panel {
+  padding: 28px;
+}
+
+.auth-panel h2 {
+  margin: 0 0 6px;
+  font-size: 28px;
+}
+
+.form {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  color: #334155;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.demo-strip {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.demo-strip button {
+  flex: 1;
+  background: #e8eef8;
+  color: var(--ink);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.topbar h2 {
+  font-size: 30px;
+}
+
+.status-pill,
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border-radius: 999px;
+  padding: 0 12px;
+  background: #dff4ea;
+  color: var(--green);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.message {
+  margin-bottom: 16px;
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(120px, 1fr));
+  gap: 14px;
+}
+
+.metrics article {
+  padding: 18px;
+}
+
+.metrics span {
+  display: block;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.metrics strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 32px;
+}
+
+.metrics .danger strong {
+  color: var(--red);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.split > section,
+.kanban > section {
+  padding: 18px;
+}
+
+h3 {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+}
+
+.toolbar-form,
+.task-form {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.toolbar-form {
+  grid-template-columns: 1fr 1.6fr 150px;
+}
+
+.task-form {
+  grid-template-columns: 1.1fr 1.5fr 1fr 1fr 0.8fr 0.9fr 130px;
+}
+
+.project-grid,
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.project-card,
+.team-card,
+.task-card {
+  padding: 16px;
+}
+
+.project-card h4,
+.task-card h4,
+.team-card h4 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.project-card p,
+.task-card p,
+.team-card p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.member-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.member-row select {
+  flex: 1;
+}
+
+.small-button {
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.danger-button {
+  background: var(--red);
+}
+
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.task-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.task-actions button {
+  min-height: 34px;
+  font-size: 12px;
+  background: #e8eef8;
+  color: var(--ink);
+}
+
+.task-actions button.active {
+  background: var(--blue);
+  color: white;
+}
+
+.tag.warning {
+  background: #fff7ed;
+  color: var(--amber);
+}
+
+.tag.danger {
+  background: #fee2e2;
+  color: var(--red);
+}
+
+.tag.blue {
+  background: #dbeafe;
+  color: var(--blue);
+}
+
+.empty {
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+}
+
+@media (max-width: 1050px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .auth-grid,
+  .split,
+  .kanban {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .toolbar-form,
+  .task-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .content,
+  .sidebar {
+    padding: 18px;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

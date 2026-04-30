@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Task Manager</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">TT</div>
+        <div>
+          <h1>Team Task Manager</h1>
+          <p>Java Full Stack</p>
+        </div>
+      </div>
+
+      <div class="profile-card" id="profileCard">
+        <span class="muted">Not signed in</span>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-button active" data-view="dashboard">Dashboard</button>
+        <button class="nav-button" data-view="projects">Projects</button>
+        <button class="nav-button" data-view="tasks">Tasks</button>
+        <button class="nav-button" data-view="team">Team</button>
+      </nav>
+
+      <button class="ghost-button" id="logoutButton" hidden>Logout</button>
+    </aside>
+
+    <section class="content">
+      <section id="authView" class="auth-grid">
+        <div class="auth-panel">
+          <h2>Welcome back</h2>
+          <p class="muted">Use the demo accounts or create a member account.</p>
+          <form id="loginForm" class="form">
+            <label>Email <input name="email" type="email" value="admin@taskmanager.dev" required></label>
+            <label>Password <input name="password" type="password" value="admin123" required></label>
+            <button type="submit">Login</button>
+          </form>
+          <div class="demo-strip">
+            <button type="button" data-demo="admin">Admin demo</button>
+            <button type="button" data-demo="member">Member demo</button>
+          </div>
+        </div>
+
+        <div class="auth-panel">
+          <h2>Create account</h2>
+          <p class="muted">New accounts are created as Member users.</p>
+          <form id="signupForm" class="form">
+            <label>Name <input name="name" placeholder="Your name" required></label>
+            <label>Email <input name="email" type="email" placeholder="you@example.com" required></label>
+            <label>Password <input name="password" type="password" minlength="6" placeholder="Minimum 6 characters" required></label>
+            <button type="submit">Signup</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="appView" hidden>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Assignment Dashboard</p>
+            <h2 id="viewTitle">Dashboard</h2>
+          </div>
+          <div class="status-pill" id="rolePill">Member</div>
+        </header>
+
+        <div id="message" class="message" hidden></div>
+
+        <section id="dashboardView" class="view">
+          <div class="metrics">
+            <article><span>Total</span><strong id="metricTotal">0</strong></article>
+            <article><span>Pending</span><strong id="metricTodo">0</strong></article>
+            <article><span>In Progress</span><strong id="metricProgress">0</strong></article>
+            <article><span>Completed</span><strong id="metricDone">0</strong></article>
+            <article class="danger"><span>Overdue</span><strong id="metricOverdue">0</strong></article>
+          </div>
+          <div class="split">
+            <section>
+              <h3>Recent Tasks</h3>
+              <div id="recentTasks" class="list"></div>
+            </section>
+            <section>
+              <h3>Active Projects</h3>
+              <div id="projectSummary" class="list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="projectsView" class="view" hidden>
+          <form id="projectForm" class="toolbar-form admin-only">
+            <input name="name" placeholder="Project name" required>
+            <input name="description" placeholder="Description">
+            <button type="submit">Add Project</button>
+          </form>
+          <div id="projectsList" class="project-grid"></div>
+        </section>
+
+        <section id="tasksView" class="view" hidden>
+          <form id="taskForm" class="task-form admin-only">
+            <input name="title" placeholder="Task title" required>
+            <input name="description" placeholder="Description">
+            <select name="projectId" required></select>
+            <select name="assigneeId" required></select>
+            <select name="priority">
+              <option>LOW</option>
+              <option selected>MEDIUM</option>
+              <option>HIGH</option>
+            </select>
+            <input name="dueDate" type="date" required>
+            <button type="submit">Create Task</button>
+          </form>
+          <div class="kanban">
+            <section><h3>Pending</h3><div id="todoTasks" class="list"></div></section>
+            <section><h3>In Progress</h3><div id="progressTasks" class="list"></div></section>
+            <section><h3>Completed</h3><div id="doneTasks" class="list"></div></section>
+          </div>
+        </section>
+
+        <section id="teamView" class="view" hidden>
+          <div id="teamList" class="team-grid"></div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
